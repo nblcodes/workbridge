@@ -1,0 +1,17 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon_Category">
+<path id="Vector" d="M23 4H9C6.79086 4 5 5.79086 5 8V24C5 26.2091 6.79086 28 9 28H23C25.2091 28 27 26.2091 27 24V8C27 5.79086 25.2091 4 23 4Z" fill="url(#paint0_linear_5722_914)"/>
+<path id="Vector_2" d="M5 22.5703H27V24.0003C27 26.2103 25.21 28.0003 23 28.0003H9C6.79 28.0003 5 26.2103 5 24.0003V22.5703Z" fill="url(#paint1_linear_5722_914)"/>
+<path id="Vector_3" d="M19.7295 8.89062C19.7295 10.9506 18.0595 12.6206 15.9995 12.6206C13.9395 12.6206 12.2695 10.9506 12.2695 8.89062" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_5722_914" x1="15.7631" y1="1.80093" x2="25.1727" y2="24.4849" gradientUnits="userSpaceOnUse">
+<stop stop-color="#55BADA"/>
+<stop offset="1" stop-color="#0098C8"/>
+</linearGradient>
+<linearGradient id="paint1_linear_5722_914" x1="15.7631" y1="22.0728" x2="16.3227" y2="28.0356" gradientUnits="userSpaceOnUse">
+<stop stop-color="#55BADA"/>
+<stop offset="1" stop-color="#0098C8"/>
+</linearGradient>
+</defs>
+</svg>

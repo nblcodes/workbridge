@@ -1,0 +1,27 @@
+<svg width="68" height="32" viewBox="0 0 68 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M35.4975 7H32.5024V18.1105H35.4975V7Z" fill="#004294"/>
+<path d="M48.5188 7V9.31299H52.2854V18.1105H55.2804V9.31299H59.0515V7H48.5188Z" fill="#004294"/>
+<path d="M44.3454 11.3965H41.8389C41.1723 11.3965 40.6336 11.1265 40.6336 10.3525C40.6336 9.57849 41.1723 9.30849 41.8389 9.30849H47.2217V7H41.4828C39.3415 7 37.6021 8.2195 37.6021 10.357C37.6021 12.4945 39.3415 13.714 41.4828 13.714H44.0578C44.7243 13.714 45.2631 13.984 45.2631 14.758C45.2631 15.532 44.7243 15.7975 44.0578 15.7975H38.0175V18.1105H44.3408C46.4821 18.1105 48.2215 16.8955 48.2215 14.758C48.2215 12.6205 46.4866 11.401 44.3408 11.401" fill="#004294"/>
+<path d="M23.3807 7L19.1439 16.999L15.1033 12.553L20.1574 7H16.7333L11.9485 12.274V7H8.94897V18.1105H11.9485V12.8365L16.7333 18.1105H21.7188L25.1476 9.73149L27.6404 15.892H23.6775L24.618 18.1105H31.6261L26.9144 7H23.3807Z" fill="#004294"/>
+<mask id="mask0_4720_11826" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="20" width="64" height="5">
+<path d="M2 22.7767C12.4551 24.2392 23.1385 24.9997 34 24.9997C44.8615 24.9997 55.5494 24.2392 66 22.7767C55.5449 21.3142 44.8615 20.5537 34 20.5537C23.1385 20.5537 12.4551 21.3142 2 22.7767Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_4720_11826)">
+<path d="M66 20.5537H2V24.9997H66V20.5537Z" fill="url(#paint0_linear_4720_11826)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_4720_11826" x1="1.65987" y1="22.9511" x2="64.9625" y2="22.9511" gradientUnits="userSpaceOnUse">
+<stop stop-color="#59BDEC"/>
+<stop offset="0.05" stop-color="#59BDEC"/>
+<stop offset="0.11" stop-color="#48B2E5"/>
+<stop offset="0.28" stop-color="#2199D6"/>
+<stop offset="0.42" stop-color="#088ACC"/>
+<stop offset="0.5" stop-color="#0085C9"/>
+<stop offset="0.53" stop-color="#0080C5"/>
+<stop offset="0.67" stop-color="#006BB6"/>
+<stop offset="0.81" stop-color="#005FAD"/>
+<stop offset="0.95" stop-color="#005BAB"/>
+<stop offset="1" stop-color="#005BAB"/>
+</linearGradient>
+</defs>
+</svg>

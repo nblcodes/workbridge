@@ -1,0 +1,15 @@
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon_project_features_H1" clip-path="url(#clip0_87_304)">
+<g id="icon">
+<path id="Rectangle" d="M0.5 7.11803L3.30902 1.5H10.691L13.5 7.11803V12.5H0.5V7.11803Z" stroke="#424242" stroke-linejoin="round"/>
+<path id="Rectangle_2" d="M0 7.6001H3C3.14295 8.93343 4.47628 9.6001 7 9.6001C9.52372 9.6001 10.8571 8.93343 11 7.6001H14" stroke="#424242" stroke-linejoin="round"/>
+<rect id="Rectangle_3" x="4" y="3.19995" width="6" height="1" rx="0.5" fill="#424242"/>
+<rect id="Rectangle_4" x="4" y="5.19995" width="6" height="1" rx="0.5" fill="#424242"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_87_304">
+<rect width="14" height="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="btn_icon_refresh_s">
+<g id="Oval">
+<mask id="mask0_77_2413" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
+<path id="Mask" fill-rule="evenodd" clip-rule="evenodd" d="M0 3.375L9 9L6.75 0H18V18H0V3.375Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_77_2413)">
+<circle id="Oval_2" cx="9" cy="9.63" r="5.75" stroke="#616161" stroke-width="1.2"/>
+</g>
+</g>
+<path id="Rectangle" d="M9.5625 5.625L7.3125 3.9375L9.5625 2.25" stroke="#616161" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

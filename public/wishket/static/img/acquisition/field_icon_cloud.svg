@@ -1,0 +1,13 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon_Category">
+<path id="Vector" fill-rule="evenodd" clip-rule="evenodd" d="M25.5333 13.0486C25.0667 11.543 24.24 10.1306 23.0533 8.93138C21.1067 6.98601 18.5467 6 15.9867 6C13.4267 6 10.8667 6.97268 8.92 8.93138C7.73333 10.1173 6.89333 11.543 6.44 13.0486C3.85333 13.968 2 16.433 2 19.3378C2 23.0153 4.98667 26 8.66667 26H23.3333C27.0133 26 30 23.0153 30 19.3378C30 16.433 28.1467 13.968 25.56 13.0486H25.5333Z" fill="url(#paint0_linear_5722_27)"/>
+<path id="Vector_2" d="M16 20V13" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M13 16L16 13L19 16" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_5722_27" x1="15.6985" y1="4.16744" x2="21.3027" y2="24.8013" gradientUnits="userSpaceOnUse">
+<stop stop-color="#55BADA"/>
+<stop offset="1" stop-color="#0098C8"/>
+</linearGradient>
+</defs>
+</svg>

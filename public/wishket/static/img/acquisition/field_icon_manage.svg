@@ -1,0 +1,19 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon_Category">
+<path id="Vector" d="M19.1 28.0001H5.94C4.87 28.0001 4 27.1201 4 26.0401V9.06009C4 8.18009 4.59 7.40009 5.43 7.17009L16.64 4.07009C17.88 3.73009 19.1 4.67009 19.1 5.96009V28.0001Z" fill="url(#paint0_linear_5722_514)"/>
+<path id="Vector_2" d="M21.1211 27.9993H27.1211C27.6111 27.9993 28.0111 27.5993 28.0111 27.1093V11.9892C28.0111 11.5892 27.7411 11.2292 27.3611 11.1292L22.2511 9.71925C21.6911 9.55925 21.1311 9.98925 21.1311 10.5792V27.9993H21.1211Z" fill="url(#paint1_linear_5722_514)"/>
+<path id="Vector_3" d="M14.5795 12.2109H8.51953V14.2209H14.5795V12.2109Z" fill="white"/>
+<path id="Vector_4" d="M14.5795 16.5898H8.51953V18.5998H14.5795V16.5898Z" fill="white"/>
+<path id="Vector_5" d="M14.5795 20.9492H8.51953V22.9592H14.5795V20.9492Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_5722_514" x1="11.3874" y1="1.80092" x2="23.157" y2="21.275" gradientUnits="userSpaceOnUse">
+<stop stop-color="#55BADA"/>
+<stop offset="1" stop-color="#0098C8"/>
+</linearGradient>
+<linearGradient id="paint1_linear_5722_514" x1="24.4919" y1="8.0075" x2="34.6353" y2="18.0435" gradientUnits="userSpaceOnUse">
+<stop stop-color="#55BADA"/>
+<stop offset="1" stop-color="#0098C8"/>
+</linearGradient>
+</defs>
+</svg>

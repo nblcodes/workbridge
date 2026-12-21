@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+    <defs>
+        <filter id="6itxjxb7xa" width="104.9%" height="107.3%" x="-2.4%" y="-3.6%" filterUnits="objectBoundingBox">
+            <feOffset dy="1" in="SourceAlpha" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="4"/>
+            <feColorMatrix in="shadowBlurOuter1" result="shadowMatrixOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.32 0"/>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd" stroke="#E0E0E0" filter="url(#6itxjxb7xa)" transform="translate(-49 -281)">
+        <g transform="translate(49 281)">
+            <circle cx="8" cy="8" r="7.5" fill="#FFF"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7.8L7 11 12 5"/>
+        </g>
+    </g>
+</svg>
