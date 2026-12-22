@@ -141,3 +141,54 @@
 .wk-root.project-search, .wk-root.partners-list, .wk-root.app-page { height: auto; min-height: 0; background: #fff; }
 .wk-root.app-page { background: #f5f5f5; }
 .wk-root.app-page .gaia, .wk-root.project-search .gaia, .wk-root.partners-list .gaia { background: #fff; }
+
+/* trust-safety page overrides */
+.wk-root.trust-safety .data-content-trust-safety{display:none}
+.wk-root.trust-safety .data-content-trust-safety.active{display:block}
+.wk-root.trust-safety .introduction{padding:48px 0 0;background-color:#fff}
+.wk-root.trust-safety .introduction .introduction-title{color:#3ba3c7}
+.wk-root.trust-safety .user-type-selector{background-color:#fff}
+.wk-root.trust-safety .user-type-selector .selector-row{border-bottom:1px solid #e0e0e0}
+.wk-root.trust-safety .user-type-selector .selector-row .selector-item{color:#616161;display:inline-block;cursor:pointer;padding-top:17px;padding-bottom:18px;margin-bottom:-1px}
+.wk-root.trust-safety .user-type-selector .selector-row .selector-item+.selector-item{margin-left:40px}
+.wk-root.trust-safety .user-type-selector .selector-row .selector-item.active{font-weight:bold;color:#212121;border-bottom:2px solid #212121}
+.wk-root.trust-safety .detail-guide{padding:80px 0 40px;background-color:#fff}
+.wk-root.trust-safety .detail-guide .detail-guide-title-box .detail-guide-number-icon{display:inline-block;vertical-align:top;margin-right:12px}
+.wk-root.trust-safety .detail-guide .detail-guide-title-box .detail-guide-title{display:inline-block}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box{padding-left:48px}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box .vertical-guide-image-wrapper{float:right;display:inline-block;vertical-align:top}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box .vertical-guide{display:inline-block;vertical-align:top}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box .vertical-guide+.vertical-guide{margin-left:36px}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box .vertical-guide .vertical-guide-title .vertical-guide-img{display:inline-block;vertical-align:top;margin-right:8px;margin-top:3px}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box .vertical-guide .vertical-guide-title .vertical-guide-title-content{display:inline-block;vertical-align:top}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box .horizontal-guide .horizontal-guide-icon{display:inline-block;vertical-align:top;margin-right:32px}
+.wk-root.trust-safety .detail-guide .detail-guide-content-box .horizontal-guide .horizontal-guide-content{display:inline-block;vertical-align:top}
+.wk-root.trust-safety .dispute-guide{padding:80px 0 100px;background-color:#f7fafc}
+.wk-root.trust-safety .dispute-guide .dispute-guide-title{position:relative}
+.wk-root.trust-safety .dispute-guide .dispute-guide-title .underline-focus-bar{height:14px;width:154px;background-color:#ffeeb8}
+.wk-root.trust-safety .dispute-solution-guide-box{background-color:#fff;border-radius:8px;box-shadow:0 2px 8px 0 rgba(0,0,0,.1);padding:60px}
+.wk-root.trust-safety .dispute-solution-guide-box .dispute-solution-guide .dispute-solution-guide-row{position:relative;margin-left:15px;padding-left:55px;padding-bottom:32px}
+.wk-root.trust-safety .dispute-solution-guide-box .dispute-solution-guide .dispute-solution-guide-row:last-child{padding-bottom:0}
+.wk-root.trust-safety .dispute-solution-guide-box .dispute-solution-guide .dispute-solution-guide-row:last-child .dispute-solution-process-image{left:-15px}
+.wk-root.trust-safety .dispute-solution-guide-box .dispute-solution-guide .dispute-solution-guide-row .dispute-solution-process-image{left:-17px;position:absolute}
+.wk-root.trust-safety .dispute-solution-guide-box .dispute-solution-guide .dispute-solution-guide-row .dispute-solution-guide-icon{display:inline-block;vertical-align:top;margin-right:16px}
+.wk-root.trust-safety .dispute-solution-guide-box .dispute-solution-guide .dispute-solution-guide-row .dispute-solution-guide-content{display:inline-block;vertical-align:top}
+.wk-root.trust-safety .suggest-project-add{padding:36px 0;background-image:url("/wishket/static/renewal/img/acquisition/company_intro/banner_bg_c.png");background-repeat:no-repeat;background-size:100% 120px;text-align:center}
+.wk-root.trust-safety .suggest-proposal-apply{padding:36px 0;background-image:url("/wishket/static/renewal/img/acquisition/company_intro/banner_bg_p.png");background-repeat:no-repeat;background-size:100% 120px;text-align:center}
+.wk-root.trust-safety .frequent-question{padding:80px 0 100px;background-color:#fff}
+.wk-root.trust-safety .frequent-question .frequent-question-title-box{display:inline-block;vertical-align:top;width:440px}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box{display:inline-block;vertical-align:top;width:640px}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row{padding-bottom:24px}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row:last-child{border-bottom:1px solid #e0e0e0}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row+.frequent-question-row{border-top:1px solid #e0e0e0;padding-top:24px}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-content{padding-top:12px;display:none}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-title{position:relative;cursor:pointer}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-title .frequent-question-arrow-up,.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-title .frequent-question-arrow-down{position:absolute;right:0;top:2px}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-title .frequent-question-arrow-up{display:none}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-title.active .frequent-question-arrow-up{display:block}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-title.active .frequent-question-arrow-down{display:none}
+.wk-root.trust-safety .frequent-question .frequent-question-content-box .frequent-question-row .frequent-question-title.active+.frequent-question-content{display:block}
+.wk-root.trust-safety{background:#fff;}
+.wk-root.trust-safety .frequent-question-row.active .frequent-question-content{display:block;}
+.wk-root.trust-safety .frequent-question-row.active .frequent-question-arrow-down{display:none;}
+.wk-root.trust-safety .frequent-question-row.active .frequent-question-arrow-up{display:inline;}

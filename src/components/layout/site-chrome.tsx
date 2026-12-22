@@ -12,7 +12,15 @@ export function SiteChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const hideChrome = pathname === "/" || pathname === "/about" || pathname === "/login" || pathname === "/signup";
+  const hideChrome =
+    pathname === "/" ||
+    pathname === "/about" ||
+    pathname === "/trust-safety" ||
+    pathname === "/how" ||
+    pathname === "/partner-grade" ||
+    pathname === "/pricing" ||
+    pathname === "/login" ||
+    pathname === "/signup";
   const pageClass = pathname === "/projects" ? "wk-root project-search" : "wk-root app-page";
 
   return (

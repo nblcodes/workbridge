@@ -203,7 +203,8 @@ function mapHref(href) {
   if (href.startsWith("/project")) return "/projects";
   if (href.startsWith("/partners/wishket-portfolio")) return "/partners";
   if (href.startsWith("/partners")) return "/partners";
-  if (href.includes("use-guide") || href.includes("customer-support") || href.includes("company-intro") || href.includes("trust-safety")) return "/how";
+  if (href.includes("trust-safety")) return "/trust-safety";
+  if (href.includes("use-guide") || href.includes("customer-support") || href.includes("company-intro")) return "/how";
   if (href.includes("/price")) return "/pricing";
   if (href.startsWith("/enterprise") || href.startsWith("/store") || href.startsWith("/magazine") || href.startsWith("/news") || href.startsWith("/postscript") || href.startsWith("/unity")) return "/how";
   return href;
