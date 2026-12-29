@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { signUpAction } from "@/app/actions";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { SocialLogin } from "@/components/auth/social-login";
 
 export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const params = await searchParams;
@@ -16,6 +17,8 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
           가입하기
         </button>
       </form>
+      <div className="wb-auth-or">또는</div>
+      <SocialLogin />
       <p className="wb-auth-switch">
         이미 계정이 있나요? <Link href="/login">로그인</Link>
       </p>

@@ -22,10 +22,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: #f5f5f5; }
 body {
   margin: 0;
-  background: #fff;
+  background: #f5f5f5;
   color: var(--ink);
   font-family: "NotoSansKR", "Noto Sans KR", sans-serif;
   font-size: 16px;
@@ -1129,6 +1129,11 @@ img { max-width: 100%; display: block; }
 .btn-danger { background: #d64545; }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 .notice { background: #fff6e8; color: #8a5a00; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+.toss-checkout { margin-top: 8px; }
+.toss-checkout #payment-method,
+.toss-checkout #agreement { margin: 8px 0; }
+.toss-pay-btn { width: 100%; margin-top: 12px; }
+.toss-pay-btn:disabled { opacity: 0.6; cursor: wait; }
 .error { background: #fdecec; color: #b42318; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
 .auth-wrap {
   min-height: 100vh;
@@ -1153,6 +1158,29 @@ img { max-width: 100%; display: block; }
 }
 .header-user a, .header-user button { color: #222; }
 .header-user form { display: flex; align-items: center; }
+.skill-picker { display: grid; gap: 10px; }
+.skill-picker-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-picker .chip { border: 0; cursor: pointer; }
+.skill-picker .chip.on { background: #e8f6fb; color: #1d7fa0; font-weight: 700; }
+.skill-picker-custom { display: flex; gap: 8px; }
+.skill-picker-custom input { flex: 1; }
+.profile-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.wk-root .header-user-menu { display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; }
+.wk-root .user-dropdown { position: relative; }
+.wk-root .user-dropdown-trigger { display: flex; align-items: center; height: 40px; padding: 0 0 0 12px; background: none; border: 0; cursor: pointer; }
+.wk-root .user-dropdown-trigger span { max-width: 96px; overflow: hidden; text-overflow: ellipsis; line-height: 24px; }
+.wk-root .user-dropdown-trigger::after { content: ""; width: 6px; height: 6px; margin: -3px 2px 0 8px; border: solid #757575; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.wk-root .user-dropdown-menu { display: none; position: absolute; top: 100%; right: 0; z-index: 1002; min-width: 160px; padding: 8px 0; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.wk-root .user-dropdown:hover .user-dropdown-menu,
+.wk-root .user-dropdown:focus-within .user-dropdown-menu { display: block; }
+.wk-root .user-dropdown-menu a,
+.wk-root .user-dropdown-menu button { display: block; width: 100%; padding: 10px 16px; background: none; border: 0; color: #212121; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; }
+.wk-root .user-dropdown-menu a:hover,
+.wk-root .user-dropdown-menu a:focus-visible,
+.wk-root .user-dropdown-menu button:hover,
+.wk-root .user-dropdown-menu button:focus-visible { background: #f5f5f5; }
+.wk-root .user-dropdown-menu button { border-top: 1px solid #eee; margin-top: 4px; }
+.wb-partners-filter a { display: block; margin: 6px 0; color: #424242; }
 .step-nav { display: flex; gap: 8px; margin-bottom: 8px; }
 .step-nav span {
   flex: 1;
@@ -1193,10 +1221,9 @@ img { max-width: 100%; display: block; }
   padding: 32px 0 80px;
 }
 .wk-root.app-page .container {
-  width: 1080px;
-  max-width: calc(100% - 48px);
+  width: min(1080px, 100% - 48px);
 }
-.wk-root.app-page .page > .container { padding-top: 0; }
+.wk-root.app-page .page > .container:not(.panel) { padding-top: 0; }
 .wk-root.app-page .page-title,
 .wk-root.app-page h1,
 .wk-root.app-page h2 {
@@ -1217,11 +1244,33 @@ img { max-width: 100%; display: block; }
 .wk-root.app-page .btn-sm,
 .wk-root.app-page .btn-line,
 .wk-root.app-page .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 40px;
+  padding: 0 16px;
   border-radius: 4px;
+  font-size: 14px;
   font-weight: 500;
+  cursor: pointer;
 }
-.wk-root.app-page .btn-sm { background: #3ba3c7; }
+.wk-root.app-page .btn-sm { background: #3ba3c7; color: #fff; }
+.wk-root.app-page .btn-line { background: #fff; border: 1px solid #d7dee6; color: #333; }
+.wk-root.app-page .btn-danger { background: #d64545; border-color: #d64545; color: #fff; }
+/* Wishket 초기화 CSS가 지운 줄 간격과 여백을 내부 화면에서 되살립니다. */
+.wk-root.app-page .page :is(p, li, td, th, label, textarea) { line-height: 1.6; }
+.wk-root.app-page .page :is(h1, h2) { line-height: 1.4; }
+.wk-root.app-page .panel p:not(.notice, .error, .page-sub) { margin: 0 0 4px; }
+.wk-root.app-page .notice,
+.wk-root.app-page .error { margin: 0 0 14px; padding: 10px 12px; }
+.wk-root.app-page .panel form + form,
+.wk-root.app-page .panel .stack > form { margin-top: 16px; }
+.wk-root.app-page .row-actions form + form { margin-top: 0; }
+.wk-root.app-page .form-grid > .btn-sm,
+.wk-root.app-page .form-grid > .btn-line { justify-self: start; }
+.wk-root.app-page .panel form + .muted { margin-top: 16px; }
+.wk-root.app-page .skill-picker .chip { padding: 5px 10px; background: #f3f4f6; }
+.wk-root.app-page .skill-picker .chip.on { background: #e8f6fb; }
 .wk-root.app-page .form-grid label,
 .wk-root.app-page .stack label { margin-bottom: 12px; }
 .wk-root.app-page .form-grid input,
@@ -1373,14 +1422,26 @@ img { max-width: 100%; display: block; }
   font-weight: 500;
 }
 .wb-auth-or { text-align: center; color: #bdbdbd; margin: 16px 0; }
+.wb-auth-oauth-list {
+  display: grid;
+  gap: 8px;
+}
 .wb-auth-oauth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 48px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   background: #fff;
-  margin-bottom: 8px;
+  color: #212121;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
 }
+.wb-auth-oauth.kakao { background: #fee500; border-color: #fee500; color: #191919; }
+.wb-auth-oauth.naver { background: #03c75a; border-color: #03c75a; color: #fff; }
 .wb-auth-switch { margin: 16px 0 0; text-align: center; color: #757575; }
 .wb-auth-switch a { color: #3ba3c7; }
 .wb-auth-error, .wb-auth-demo {
@@ -1477,4 +1538,106 @@ img { max-width: 100%; display: block; }
   .wb-auth-inner, .wb-partners-body, .wb-partner-card, .wk-root.app-page .two-col {
     grid-template-columns: 1fr;
   }
+}
+
+/* AI 분석과 추천 */
+.ai-prompt { white-space: pre-line; max-height: 160px; overflow-y: auto; }
+.ai-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 16px 0; padding: 16px; background: #f3faff; border-radius: 8px; }
+.wk-root .ai-total strong { font-size: 22px; line-height: 1.4; color: #1d7fa0; }
+.wk-root .ai-total span { font-size: 14px; line-height: 1.6; color: #616161; }
+.wk-root .ai-items > li { padding: 16px 0; border-top: 1px solid #eee; }
+.ai-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.wk-root .ai-item-head :is(b, strong) { font-size: 16px; line-height: 1.6; }
+.ai-item-head strong { white-space: nowrap; }
+.wk-root .ai-refs { margin: 8px 0 16px; padding-top: 16px; border-top: 1px solid #eee; }
+.wk-root .ai-refs h2 { font-size: 16px; }
+.ai-refs a, .page-sub a { color: #1d7fa0; text-decoration: underline; }
+.ai-progress { color: #1d7fa0; }
+.wk-root .ai-reason { padding: 14px 16px; background: #f3faff; border: 1px solid #d9eef7; border-bottom: 0; border-radius: 8px 8px 0 0; }
+.wk-root .ai-reason b { color: #1d7fa0; font-size: 14px; line-height: 1.6; }
+.btn-sm:disabled { opacity: 0.6; cursor: wait; }
+
+.contract-file { margin: 20px 0; padding-top: 16px; border-top: 1px solid #eee; }
+.wk-root .contract-file h2 { margin: 0 0 12px; font-size: 18px; line-height: 1.4; }
+.contract-hash { word-break: break-all; font-size: 13px; line-height: 1.6; color: #616161; }
+.contract-file a { color: #1d7fa0; }
+.signature-pad { margin-top: 12px; }
+.signature-canvas { display: block; width: 100%; height: 180px; background: #fff; border: 1px solid #d7dee6; border-radius: 8px; touch-action: none; cursor: crosshair; }
+.signature-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.signature-preview figure { margin: 0; padding: 12px; background: #fafafa; border: 1px solid #eee; border-radius: 8px; }
+.signature-preview img { display: block; width: 100%; height: 80px; object-fit: contain; background: #fff; }
+.wk-root .signature-preview figcaption { margin-bottom: 8px; font-size: 13px; line-height: 1.5; color: #616161; }
+@media (max-width: 860px) { .signature-preview { grid-template-columns: 1fr; } }
+
+/* 좁은 화면: 로고와 사용자 메뉴를 첫 줄에, 주 메뉴를 가로로 스크롤되는 둘째 줄에 둡니다.
+   홈 본문은 landing-responsive.css에서 다룹니다. */
+@media (max-width: 1100px) {
+  .wk-root header.header div.header-nav > div.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 0 16px;
+  }
+  .wk-root header.header div.header-nav { height: auto; }
+  .wk-root header.header div.header-nav div.right-nav { margin-left: auto; }
+  .wk-root header.header div.header-nav div.left-nav {
+    order: 3;
+    width: 100%;
+    height: 44px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .wk-root header.header div.header-nav div.left-nav > * { flex-shrink: 0; }
+  .wk-root header.header div.header-nav div.left-nav div.left-nav-menu { height: 44px; padding-top: 0; padding-bottom: 0; display: flex; align-items: center; }
+  .wk-root header.header div.dropdown-nav-container { display: none; }
+  div.wk-root header.header,
+  div.wk-root footer,
+  div.wk-root .gaia { min-width: 0; }
+  .wk-root footer div.container,
+  .wk-root .gaia div.container { width: 100%; min-width: 0; max-width: 100%; padding-left: 16px; padding-right: 16px; }
+}
+/* 엔터프라이즈 컨설턴트 카드: 360px 고정 세 장은 1200px부터 들어갑니다. */
+.wb-biz { overflow-x: clip; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .wb-biz .desktop\:size-\[360px\] { flex: 1 1 0 !important; width: auto !important; min-width: 0; }
+}
+@media (max-width: 860px) {
+  .wk-root.app-page .container { width: calc(100% - 32px); }
+  .wk-root.app-page .two-col { grid-template-columns: minmax(0, 1fr); }
+  .wk-root.app-page .panel { padding: 20px 16px; overflow-wrap: anywhere; }
+  /* Wishket 원본 규칙은 선택자가 길어 !important 없이는 덮어쓸 수 없습니다. */
+  div.wk-root div.project-info-box { width: 100% !important; min-width: 0 !important; }
+  div.wk-root div.project-info-box div.project-info-box-wrapper { display: flex !important; flex-direction: column !important; gap: 16px !important; width: 100% !important; min-width: 0 !important; padding: 20px 16px !important; }
+  div.wk-root div.project-info-box section.project-organic-info,
+  div.wk-root div.project-info-box section.proposal-and-client-info { float: none !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  div.wk-root div.project-info-box div.project-core-info,
+  div.wk-root div.project-info-box div.project-minor-info { display: flex !important; flex-wrap: wrap !important; gap: 6px 8px !important; height: auto !important; }
+  div.wk-root div.project-info-box div.status-mark { white-space: nowrap !important; }
+  div.wk-root div.project-info-box div.tooltip-container { display: none !important; }
+  div.wk-root.project-search div.project-list-view { padding: 24px 16px 60px !important; }
+  div.wk-root.project-search div.search-header { display: block !important; height: auto !important; margin: 0 0 16px !important; padding: 0 !important; }
+  div.wk-root.project-search div.search-header div.text-search-box { display: flex !important; gap: 8px !important; float: none !important; width: 100% !important; margin-top: 12px !important; }
+  div.wk-root.project-search div.text-search-box select.text-search-type { flex: 0 0 104px !important; width: 104px !important; }
+  div.wk-root.project-search div.text-search-box div.default-input-type { flex: 1 !important; width: auto !important; min-width: 0 !important; }
+  div.wk-root.project-search div.text-search-box input.search-text { width: 100% !important; min-width: 0 !important; }
+  div.wk-root.project-search div.history-project-notify { display: none !important; }
+  div.wk-root.project-search div.search-filter-group { display: block !important; height: auto !important; }
+  div.wk-root.project-search div.search-filter-btn-group { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; height: auto !important; }
+  div.wk-root.project-search div.search-filter-btn-group > * { margin: 0 !important; }
+  div.wk-root.project-search div.search-filter-btn-group img.btn-action-help-img { display: none !important; }
+  div.wk-root.project-search div.search-filter-manage-group { margin-top: 12px !important; }
+  div.wk-root.project-search div.search-sorting-group { display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; gap: 8px !important; height: auto !important; }
+  div.wk-root.project-search div.search-sorting-group > div { float: none !important; width: auto !important; white-space: nowrap !important; }
+  div.wk-root.project-search div.result-section,
+  div.wk-root.project-search div.search-result { float: none !important; width: 100% !important; min-width: 0 !important; }
+  div.wk-root div.wb-partners-body { grid-template-columns: minmax(0, 1fr) !important; }
+  div.wk-root div.wb-partners { width: 100% !important; max-width: 100% !important; padding: 24px 16px 60px !important; }
+  div.wk-root article.wb-partner-card { grid-template-columns: minmax(0, 1fr) !important; }
+  div.wk-root div.wb-partners-head { flex-wrap: wrap !important; gap: 12px !important; }
+  .wk-root.app-page .table { display: block; overflow-x: auto; white-space: nowrap; }
 }

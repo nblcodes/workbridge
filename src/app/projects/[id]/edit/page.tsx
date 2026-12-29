@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { updateProjectAction } from "@/app/actions";
 import { ProjectForm } from "@/components/projects/project-form";
 import { getProject } from "@/lib/data";
@@ -24,6 +25,11 @@ export default async function EditProjectPage({
       <div className="container" style={{ maxWidth: 760 }}>
         <h1 className="page-title">프로젝트 수정</h1>
         {query.error ? <p className="error">{query.error}</p> : null}
+        <p>
+          <Link className="btn-line" href={`/ai-estimate?project_id=${project.id}`}>
+            이 프로젝트를 AI로 단가 분석
+          </Link>
+        </p>
         <ProjectForm action={updateProjectAction} project={project} submitLabel="저장하기" />
       </div>
     </main>

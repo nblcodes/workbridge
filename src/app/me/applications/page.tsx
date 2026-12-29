@@ -15,6 +15,7 @@ export default async function MyApplicationsPage() {
       <div className="container">
         <h1 className="page-title">내 지원 현황</h1>
         <div className="project-list">
+          {applications.length === 0 ? <p className="muted">아직 지원한 프로젝트가 없습니다.</p> : null}
           {applications.map((item) => {
             const contract = contracts.find((row) => row.application_id === item.id);
             return (

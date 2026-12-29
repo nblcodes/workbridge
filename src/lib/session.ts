@@ -1,8 +1,10 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { isSupabaseConfigured } from "@/lib/config";
 import { demoGetUserById } from "@/lib/demo/store";
+import { PROFILE_COLUMNS } from "@/lib/supabase/data";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile, SessionUser } from "@/lib/types";
 
@@ -22,7 +24,9 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  const { data, error } = await supabase.from("profiles").select(PROFILE_COLUMNS).eq("id", user.id).maybeSingle();
+  if (error) throw new Error(error.message);
+  const profile = data as unknown as Omit<Profile, "email"> | null;
   if (!profile) {
     return {
       id: user.id,
@@ -50,8 +54,8 @@ export async function getSessionUser(): Promise<SessionUser | null> {
 
   return {
     id: user.id,
-    email: user.email ?? profile.email ?? "",
-    profile: { ...profile, skills: profile.skills ?? [] },
+    email: user.email ?? "",
+    profile: { ...profile, email: user.email ?? null, skills: profile.skills ?? [] },
   };
 }
 
@@ -72,6 +76,6 @@ export async function clearDemoSession() {
 
 export async function requireUser() {
   const user = await getSessionUser();
-  if (!user) throw new Error("로그인이 필요합니다.");
+  if (!user) redirect("/login");
   return user;
 }

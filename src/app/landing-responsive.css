@@ -1,0 +1,180 @@
+/* 홈 반응형. 원본 마크업은 1080px 고정 배치이고 선택자가 길어 !important로 덮어씁니다. */
+
+.wk-root.landing .rolling-list { touch-action: pan-y; }
+
+@media (max-width: 1100px) {
+  .landing .gaia { min-width: 0 !important; overflow-x: clip; }
+  .landing .gaia section.container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  .landing .gaia img { max-width: 100%; }
+  .landing .gaia p { word-break: keep-all; }
+
+  /* 두 칸 배치는 반씩 나눕니다. */
+  .landing .introduction section.container { gap: 24px; }
+  .landing .introduction .introduction-guide { flex: 1 1 0; width: auto !important; min-width: 0; }
+  .landing .introduction .introduction-guide .title-wrapper { width: auto !important; }
+  .landing .introduction .introduction-img { flex: 0 1 42%; width: auto !important; }
+  .landing .introduction .introduction-img img { width: 100% !important; height: auto !important; }
+
+  .landing .intro-part-2,
+  .landing .wishket-do-not-fail section.container,
+  .landing .frequent-question section.container { display: flex !important; gap: 32px; height: auto !important; }
+  .landing .intro-part-2 > div,
+  .landing .wishket-do-not-fail section.container > div { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; }
+  .landing .intro-part-2 .part-number-box { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .landing .intro-part-2 .part-number-box .number-info { width: auto !important; margin: 0 !important; }
+  .landing .wishket-do-not-fail .fail-answer img { width: 100% !important; height: auto !important; }
+  .landing .frequent-question .question-layer-title { flex: 0 0 30%; width: auto !important; margin: 0 !important; }
+  .landing .frequent-question .question-ac-layer { flex: 1 1 0; width: auto !important; min-width: 0; }
+
+  .landing .project-finder .project-fields-group {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+    height: auto !important;
+  }
+  .landing .project-finder .project-field-box { width: auto !important; margin: 0 !important; }
+
+  .landing .similar-case-search-box { width: 100% !important; padding-left: 32px !important; padding-right: 32px !important; }
+  .landing .similar-case-search-input-box { width: 100% !important; }
+  .landing .search-input .input-area { flex: 1 1 0; width: auto !important; min-width: 0; }
+  .landing .similar-case-example-wrapper { gap: 16px; }
+  .landing .similar-case-example-wrapper .similar-case-example-box { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; }
+
+  .landing #navWrapper { overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .landing .rolling-list { padding-left: 24px !important; padding-right: 24px !important; }
+  .landing .rolling-list .bd-filter { display: none !important; }
+  .landing .btn-portfolio-step.left { left: 8px !important; }
+  .landing .btn-portfolio-step.right { right: 8px !important; }
+
+  .landing .landing-banner { height: auto !important; }
+  .landing .landing-banner .submit-is-free-guide { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100% !important; }
+  .landing .landing-banner .guide-text { flex: 1 1 0; width: auto !important; margin: 0 !important; }
+
+  .landing .appeal-group .appeal-box { gap: 32px; }
+  .landing .appeal-group .appeal-box > div { flex: 1 1 0; width: auto !important; min-width: 0; }
+  .landing .appeal-group .appeal-image-layer img { width: 100% !important; height: auto !important; }
+
+  .landing .process-guide-box { gap: 24px; }
+  .landing .process-guide-box .process-description-group,
+  .landing .process-guide-box .process-card { flex: 1 1 0; width: auto !important; min-width: 0; }
+  .landing .process-guide-box .process-description { width: auto !important; padding-right: 0 !important; }
+  .landing .process-guide-box .process-card .process-img { width: 100% !important; height: auto !important; aspect-ratio: 530 / 364; }
+  .landing .process-guide-box .process-card .process-img img { width: 100% !important; height: 100% !important; object-fit: contain; }
+  .landing .process-card .progress-bar-group { flex: 1 1 0; width: auto !important; min-width: 0; }
+  .landing .process-card .progress-bar-group .progress-bar,
+  .landing .process-card .progress-bar-group .progress-description { width: 100% !important; }
+
+  .landing .client-list .last-container img { width: 100% !important; height: auto !important; }
+
+  .landing .cta-sticky-section .cta-sticky-inner { gap: 8px; }
+  .landing .cta-sticky-section .sticky-inner-title { flex: 1 1 0; width: auto !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .landing .cta-sticky-section .sticky-inner-btn { flex: 0 0 168px; width: auto !important; margin: 0 !important; }
+}
+
+@media (max-width: 860px) {
+  .landing .gaia section.container { padding-left: 16px !important; padding-right: 16px !important; }
+  .landing .gaia .title-1 { font-size: clamp(24px, 7vw, 30px) !important; word-break: keep-all; line-height: 1.35 !important; }
+  .landing .gaia .title-2-bold { font-size: 23px !important; line-height: 1.4 !important; }
+  .landing .gaia .title-2-bold br:only-of-type { display: inline; }
+  .landing .gaia .subtitle-2 { font-size: 16px !important; line-height: 1.6 !important; }
+
+  .landing .introduction,
+  .landing .introduction section.container { height: auto !important; }
+  .landing .introduction section.container { display: block !important; padding-top: 40px !important; padding-bottom: 32px !important; }
+  .landing .introduction { padding-top: 0 !important; }
+  .landing .introduction .introduction-guide { padding-top: 0 !important; margin-top: 0 !important; height: auto !important; }
+  .landing .introduction .introduction-guide .guide-btn { width: calc(50% - 6px) !important; min-width: 0; margin: 0 !important; padding-left: 8px !important; padding-right: 8px !important; font-size: 15px !important; }
+  .landing .introduction .introduction-guide .guide-btn + .guide-btn { margin-left: 8px !important; }
+  .landing .introduction .introduction-img { width: min(100%, 360px) !important; margin: 32px auto 0 !important; }
+
+  .landing .introduction-detail-container-part,
+  .landing .introduction-detail-container-part section.container { height: auto !important; }
+  .landing .introduction-detail-container-part section.container,
+  .landing .wishket-do-not-fail section.container,
+  .landing .project-finder section.container,
+  .landing .similar-case-search-block section.container { padding-top: 48px !important; padding-bottom: 48px !important; }
+  .landing .intro-part-2 { padding: 0 !important; }
+  .landing .intro-part-2,
+  .landing .wishket-do-not-fail section.container,
+  .landing .frequent-question section.container { flex-direction: column; gap: 24px; }
+  .landing .intro-part-2 > div,
+  .landing .wishket-do-not-fail section.container > div,
+  .landing .frequent-question .question-layer-title,
+  .landing .frequent-question .question-ac-layer { flex: none; width: 100% !important; }
+  .landing .wishket-do-not-fail,
+  .landing .project-finder,
+  .landing .similar-case-search-block,
+  .landing .similar-case-search-block section.container,
+  .landing .similar-case-search-box { height: auto !important; }
+
+  .landing .project-finder .project-fields-group { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; margin-top: 24px !important; }
+
+  .landing .project-finder .project-field-box { padding-left: 4px !important; padding-right: 4px !important; text-align: center; }
+  .landing .project-finder .project-field-box * { font-size: 13px; word-break: keep-all; text-align: center; }
+
+  .landing .similar-case-search-box { padding: 28px 16px !important; }
+  .landing .similar-case-search-box .title-2-bold { margin-bottom: 20px !important; }
+  .landing .similar-case-search-input-box { position: static !important; }
+  .landing .similar-case-example-wrapper { flex-direction: column !important; gap: 10px !important; height: auto !important; margin-top: 16px !important; }
+  .landing .similar-case-example-wrapper .similar-case-example-box { flex: none; width: 100% !important; height: auto !important; min-height: 0 !important; padding: 16px !important; }
+
+  .landing .wishket-portfolio-block section.container { padding-top: 48px !important; }
+  .landing .wishket-portfolio-box .title-2-bold { flex-wrap: wrap; gap: 8px; height: auto !important; margin-bottom: 20px !important; }
+  .landing .rolling-list { padding-left: 16px !important; padding-right: 16px !important; }
+  .landing .rolling-portfolio .rolling-portfolio-content,
+  .landing .rolling-interview .rolling-inner { width: max-content !important; }
+  .landing .rolling-portfolio .rolling-list .portfolio-box { width: 272px !important; height: auto !important; }
+  .landing .rolling-portfolio .rolling-list .portfolio-box .img-box,
+  .landing .rolling-portfolio .rolling-list .portfolio-box .img-box .portfolio-thumbnail-image { width: 272px !important; height: 272px !important; }
+  .landing .btn-portfolio-step { display: none !important; }
+
+  .landing .landing-banner .submit-is-free-guide { flex-direction: column; align-items: stretch; text-align: center; }
+  .landing .landing-banner .guide-text { flex: none; line-height: 1.6 !important; }
+  .landing .landing-banner .guide-text img { width: 32px !important; height: 32px !important; margin: 0 8px 0 0 !important; vertical-align: middle; }
+  .landing .landing-banner .guide-btn { align-self: center; }
+
+  .landing .appeal-group section.container { padding-top: 48px !important; padding-bottom: 16px !important; }
+  .landing .appeal-group .appeal-box { flex-direction: column !important; gap: 20px; height: auto !important; margin-bottom: 48px !important; }
+  .landing .appeal-group .appeal-box > div { flex: none; width: 100% !important; height: auto !important; padding: 0 !important; }
+  .landing .appeal-group .appeal-box .appeal-info-layer { order: -1; }
+
+  .landing .scroll-process-guide { padding: 48px 0 !important; }
+  .landing .scroll-process-guide .guide-title { margin-bottom: 24px !important; }
+  /* 단계 이미지를 위에 고정하고 설명을 그 아래로 스크롤합니다. */
+  .landing .process-guide-box { flex-direction: column; gap: 0; }
+  .landing .process-guide-box .process-card {
+    order: -1;
+    flex: none;
+    width: 100% !important;
+    height: auto !important;
+    top: 108px !important;
+    z-index: 2;
+    padding-bottom: 12px;
+    background: #fff;
+  }
+  .landing .process-guide-box .process-card .process-img { max-height: 220px; }
+  .landing .process-card .progress-bar-box { margin-top: 12px !important; }
+  .landing .process-card .progress-bar-group { margin-right: 8px !important; }
+  .landing .process-card .progress-description { font-size: 12px !important; height: auto !important; }
+  .landing .process-guide-box .process-description-group { flex: none; margin-top: 0 !important; }
+  .landing .process-guide-box .process-description { margin: 0 !important; padding: 40px 0 !important; }
+
+  .landing .client-list .first-container { padding-top: 48px !important; }
+  .landing .client-list .first-container .title-2-bold { padding-right: 96px; }
+  .landing .client-list .btn-interview-step.left { right: 48px !important; }
+  .landing .client-list .rolling-interview .rolling-inner { padding-top: 24px !important; padding-bottom: 40px !important; }
+  .landing .client-list .last-container { padding-bottom: 48px !important; }
+
+  .landing .frequent-question { padding: 0 !important; }
+  .landing .frequent-question section.container { padding-top: 48px !important; padding-bottom: 48px !important; }
+  .landing .frequent-question .question-block { padding: 20px 0 !important; }
+  .landing .frequent-question .question-title { padding-right: 32px; font-size: 16px !important; line-height: 1.5 !important; height: auto !important; }
+
+  .landing .cta-sticky-section .sticky-inner-title { display: none; }
+  .landing .cta-sticky-section .sticky-inner-btn { flex: 1 1 0; }
+}

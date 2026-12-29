@@ -1,8 +1,9 @@
 import { startPaymentAction } from "@/app/actions";
-import { PayButton } from "@/components/payments/pay-button";
+import { TossCheckout } from "@/components/payments/toss-checkout";
 import { getPaymentByContract } from "@/lib/data";
 import { formatWon } from "@/lib/format";
 import { getSessionUser } from "@/lib/session";
+import { isTossConfigured, tossCheckoutMode, tossClientKey } from "@/lib/toss";
 import { redirect } from "next/navigation";
 
 export default async function PaymentPage({ params }: { params: Promise<{ contractId: string }> }) {
@@ -12,9 +13,11 @@ export default async function PaymentPage({ params }: { params: Promise<{ contra
   const detail = await getPaymentByContract(user.id, contractId);
   if (!detail) redirect(`/contracts/${contractId}`);
   if (detail.contract.client_id !== user.id) redirect(`/contracts/${contractId}`);
-  const clientKey = process.env.NEXT_TOSS_CLIENT_KEY;
-  const secret = process.env.TOSS_SECRET_KEY;
-  const useToss = Boolean(clientKey && secret);
+  if (detail.payment.status === "paid" || detail.payment.status === "paid_out") {
+    redirect("/payments/history");
+  }
+  const mode = tossCheckoutMode();
+  const clientKey = tossClientKey();
 
   return (
     <main className="page">
@@ -23,15 +26,18 @@ export default async function PaymentPage({ params }: { params: Promise<{ contra
         <p>{detail.project?.title}</p>
         <p>결제 금액 {formatWon(detail.payment.amount)}</p>
         <p className="muted">주문번호 {detail.payment.order_id}</p>
-        {useToss ? (
+        {isTossConfigured() && mode ? (
           <>
             <p className="notice">토스페이먼츠 테스트 결제창이 열립니다. 실결제는 발생하지 않습니다.</p>
-            <PayButton
-              clientKey={clientKey!}
+            <TossCheckout
+              mode={mode}
+              clientKey={clientKey}
               customerKey={user.id}
               orderId={detail.payment.order_id}
               amount={detail.payment.amount}
               orderName={detail.project?.title ?? "WorkBridge 에스크로 결제"}
+              customerName={user.profile.name ?? undefined}
+              customerEmail={user.email}
             />
           </>
         ) : (

@@ -1,34 +1,34 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { CATEGORIES, SKILL_OPTIONS } from "@/lib/constants";
+import { SkillPicker } from "@/components/forms/skill-picker";
+import { CATEGORIES } from "@/lib/constants";
+import { toDateInput } from "@/lib/format";
 import type { Project } from "@/lib/types";
 
 function isoDate(offsetDays = 0) {
-  const date = new Date();
-  date.setDate(date.getDate() + offsetDays);
-  return date.toISOString().slice(0, 10);
+  return toDateInput(Date.now() + offsetDays * 24 * 60 * 60 * 1000);
 }
 
 export function ProjectForm({
   action,
   project,
   submitLabel,
-  defaultBudget,
+  draft,
 }: {
   action: (formData: FormData) => Promise<void>;
   project?: Project;
   submitLabel: string;
-  defaultBudget?: number;
+  draft?: Partial<Pick<Project, "description" | "budget" | "category" | "skills" | "duration_days">>;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(1);
   const startDefault = useMemo(
-    () => project?.recruit_start_at.slice(0, 10) ?? isoDate(0),
+    () => (project ? toDateInput(project.recruit_start_at) : isoDate(0)),
     [project],
   );
   const endDefault = useMemo(
-    () => project?.recruit_end_at.slice(0, 10) ?? isoDate(14),
+    () => (project ? toDateInput(project.recruit_end_at) : isoDate(14)),
     [project],
   );
 
@@ -63,11 +63,11 @@ export function ProjectForm({
         </label>
         <label>
           설명
-          <textarea name="description" required rows={6} defaultValue={project?.description} />
+          <textarea name="description" required rows={6} defaultValue={project?.description ?? draft?.description} />
         </label>
         <label>
           카테고리
-          <select name="category" defaultValue={project?.category ?? CATEGORIES[0]}>
+          <select name="category" defaultValue={project?.category ?? draft?.category ?? CATEGORIES[0]}>
             {CATEGORIES.map((item) => (
               <option key={item}>{item}</option>
             ))}
@@ -86,18 +86,18 @@ export function ProjectForm({
         </label>
         <label>
           예산(원)
-          <input name="budget" type="number" required defaultValue={project?.budget ?? defaultBudget ?? 3000000} />
+          <input name="budget" type="number" min={1} required defaultValue={project?.budget ?? draft?.budget ?? 3000000} />
         </label>
         <label>
           예상 기간(일)
-          <input name="duration_days" type="number" required defaultValue={project?.duration_days ?? 30} />
+          <input name="duration_days" type="number" min={1} required defaultValue={project?.duration_days ?? draft?.duration_days ?? 30} />
         </label>
       </div>
 
       <div hidden={step !== 3} className="form-grid" data-step="3">
         <label>
-          기술 (쉼표로 구분)
-          <input name="skills" defaultValue={project?.skills.join(", ")} placeholder={SKILL_OPTIONS.slice(0, 4).join(", ")} />
+          기술 스택
+          <SkillPicker defaultValue={project?.skills ?? draft?.skills ?? []} />
         </label>
       </div>
 

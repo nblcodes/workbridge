@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
@@ -25,7 +26,11 @@ function bindHorizontalCarousel(
   let startOffset = 0;
   let pointerId: number | null = null;
 
-  const viewportWidth = () => Math.min(1080, window.innerWidth);
+  // 목록의 좌우 여백을 뺀 실제 보이는 폭입니다.
+  const viewportWidth = () => {
+    const style = getComputedStyle(list);
+    return list.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+  };
 
   const contentWidth = (track: HTMLElement) => Math.max(track.scrollWidth, track.getBoundingClientRect().width);
 
@@ -300,7 +305,7 @@ export function WishketHome({ html }: { html: string }) {
   return (
     <>
       <div className="gaia" ref={rootRef} dangerouslySetInnerHTML={{ __html: html }} />
-      <button className="wk-chat-fab" type="button" aria-label="상담">
+      <Link className="wk-chat-fab" href="/customer-support/client" aria-label="고객센터">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
           <path
             d="M5 16.5V7.8A2.8 2.8 0 0 1 7.8 5h8.4A2.8 2.8 0 0 1 19 7.8v5.2a2.8 2.8 0 0 1-2.8 2.8H9l-4 2.7v-2z"
@@ -308,7 +313,7 @@ export function WishketHome({ html }: { html: string }) {
             strokeWidth="1.7"
           />
         </svg>
-      </button>
+      </Link>
     </>
   );
 }

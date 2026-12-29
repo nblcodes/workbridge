@@ -85,7 +85,10 @@ function mapHref(href) {
   if (href.includes("/project")) return "/projects";
   if (href.includes("/partners")) return "/partners";
   if (href.includes("walla.my")) return "/signup";
-  if (href.includes("customer-support")) return "/how";
+  if (href.includes("customer-support/partner") && !href.includes("grade") && !href.includes("use-guide")) {
+    return "/customer-support/partner";
+  }
+  if (href.includes("customer-support")) return "/customer-support/client";
   if (href.startsWith("https://www.wishket.com")) return "/";
   return href;
 }

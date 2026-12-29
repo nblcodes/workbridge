@@ -204,9 +204,15 @@ function mapHref(href) {
   if (href.startsWith("/partners/wishket-portfolio")) return "/partners";
   if (href.startsWith("/partners")) return "/partners";
   if (href.includes("trust-safety")) return "/trust-safety";
-  if (href.includes("use-guide") || href.includes("customer-support") || href.includes("company-intro")) return "/how";
+  if (href.includes("partner/use-guide")) return "/how?role=partner";
+  if (href.includes("use-guide") || href.includes("company-intro")) return "/how";
+  if (href.includes("customer-support/partner") && !href.includes("grade")) return "/customer-support/partner";
+  if (href.includes("customer-support")) return "/customer-support/client";
   if (href.includes("/price")) return "/pricing";
-  if (href.startsWith("/enterprise") || href.startsWith("/store") || href.startsWith("/magazine") || href.startsWith("/news") || href.startsWith("/postscript") || href.startsWith("/unity")) return "/how";
+  if (href.startsWith("/enterprise")) return "/enterprise";
+  if (href.includes("wishket-packages")) return "/solution";
+  if (href.startsWith("/store")) return "/store";
+  if (href.startsWith("/magazine") || href.startsWith("/news") || href.startsWith("/postscript") || href.startsWith("/unity")) return "/how";
   return href;
 }
 

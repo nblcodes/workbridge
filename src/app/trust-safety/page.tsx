@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WishketTrust } from "@/components/trust/wishket-trust";
 import { readWishketMarkup } from "@/lib/wishket-markup";
+import "./trust-responsive.css";
 
 export const metadata: Metadata = {
   title: "신뢰와 안전 · WorkBridge",

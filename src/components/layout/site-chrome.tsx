@@ -19,9 +19,20 @@ export function SiteChrome({
     pathname === "/how" ||
     pathname === "/partner-grade" ||
     pathname === "/pricing" ||
+    pathname === "/enterprise" ||
+    pathname === "/solution" ||
+    pathname === "/store" ||
+    pathname.startsWith("/store/") ||
+    pathname === "/customer-support" ||
+    pathname.startsWith("/customer-support/") ||
     pathname === "/login" ||
     pathname === "/signup";
-  const pageClass = pathname === "/projects" ? "wk-root project-search" : "wk-root app-page";
+  const pageClass =
+    pathname === "/projects"
+      ? "wk-root project-search"
+      : pathname === "/partners"
+        ? "wk-root partners-list"
+        : "wk-root app-page";
 
   return (
     <>

@@ -20,6 +20,7 @@ export default async function NotificationsPage() {
           </form>
         </div>
         <div className="project-list">
+          {items.length === 0 ? <p className="muted">알림이 없습니다.</p> : null}
           {items.map((item) => (
             <form className="panel" action={readNotificationAction} key={item.id}>
               <input type="hidden" name="id" value={item.id} />

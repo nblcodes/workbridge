@@ -1,17 +1,19 @@
 import Link from "next/link";
-import { oauthAction, signInAction } from "@/app/actions";
+import { signInAction } from "@/app/actions";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { SocialLogin } from "@/components/auth/social-login";
 import { isDemoMode } from "@/lib/config";
 
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; next?: string }>;
+  searchParams: Promise<{ error?: string; notice?: string; next?: string }>;
 }) {
   const params = await searchParams;
   return (
     <AuthShell>
       <h2>로그인</h2>
+      {params.notice ? <p className="wb-auth-demo">{params.notice}</p> : null}
       {params.error ? <p className="wb-auth-error">{params.error}</p> : null}
       {isDemoMode() ? (
         <p className="wb-auth-demo">
@@ -35,16 +37,7 @@ export default async function LoginPage({
         </button>
       </form>
       <div className="wb-auth-or">또는</div>
-      <form action={oauthAction.bind(null, "google")}>
-        <button className="wb-auth-oauth" type="submit">
-          구글로 로그인
-        </button>
-      </form>
-      <form action={oauthAction.bind(null, "kakao")}>
-        <button className="wb-auth-oauth" type="submit">
-          카카오로 로그인
-        </button>
-      </form>
+      <SocialLogin next={params.next} />
       <p className="wb-auth-switch">
         아직 회원이 아니신가요? <Link href="/signup">회원가입</Link>
       </p>

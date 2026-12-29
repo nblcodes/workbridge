@@ -21,9 +21,16 @@ export default async function PaymentHistoryPage() {
             </tr>
           </thead>
           <tbody>
+            {payments.length === 0 ? (
+              <tr>
+                <td colSpan={3}>결제 내역이 없습니다.</td>
+              </tr>
+            ) : null}
             {payments.map((item) => (
               <tr key={item.id}>
-                <td>{item.order_id}</td>
+                <td>
+                  <a href={`/contracts/${item.contract_id}`}>{item.order_id}</a>
+                </td>
                 <td>{formatWon(item.amount)}</td>
                 <td>{PAYMENT_STATUS_LABEL[item.status] ?? item.status}</td>
               </tr>

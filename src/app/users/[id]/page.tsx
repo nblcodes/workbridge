@@ -1,4 +1,4 @@
-import { averageRating, getPublicProfile, reviewsFor } from "@/lib/data";
+import { getPublicProfile, ratingFromReviews, reviewsFor } from "@/lib/data";
 import { avatarTone, categoryArt } from "@/lib/media";
 import { notFound } from "next/navigation";
 
@@ -7,16 +7,20 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
   const profile = await getPublicProfile(id);
   if (!profile) notFound();
   const reviews = await reviewsFor(id);
-  const rating = await averageRating(id);
+  const rating = ratingFromReviews(reviews);
   const name = profile.name ?? "사용자";
   return (
     <main className="page">
       <div className="container panel profile-panel">
         <img className="detail-cover" src={categoryArt(profile.category ?? "IT 서비스")} alt="" />
         <div className="client-mini" style={{ marginBottom: 16 }}>
-          <span className="avatar-dot lg" style={{ background: avatarTone(name) }}>
-            {name.slice(0, 1)}
-          </span>
+          {profile.avatar_url ? (
+            <img className="profile-avatar" src={profile.avatar_url} alt="" />
+          ) : (
+            <span className="avatar-dot lg" style={{ background: avatarTone(name) }}>
+              {name.slice(0, 1)}
+            </span>
+          )}
           <div>
             <h1 className="page-title" style={{ marginBottom: 4 }}>
               {name}
@@ -46,6 +50,13 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
           <article className="review-item" key={review.id}>
             <b>{"★".repeat(review.rating)}</b>
             <p>{review.content}</p>
+            <div>
+              {review.tags.map((tag) => (
+                <span className="chip" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
           </article>
         ))}
       </div>

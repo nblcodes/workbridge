@@ -12,6 +12,7 @@ export default async function MyProjectsPage() {
       <div className="container">
         <h1 className="page-title">내 프로젝트</h1>
         <div className="project-list">
+          {projects.length === 0 ? <p className="muted">등록한 프로젝트가 없습니다.</p> : null}
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} internal />
           ))}

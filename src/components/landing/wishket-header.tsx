@@ -10,15 +10,22 @@ type HeaderUser = {
   unread: number;
 } | null;
 
+function unwrapChrome(html: string, tag: "header" | "footer") {
+  const open = html.match(new RegExp(`^<${tag}\\b[^>]*>`));
+  const close = `</${tag}>`;
+  if (!open || !html.endsWith(close)) return html;
+  return html.slice(open[0].length, html.length - close.length);
+}
+
 export function WishketHeader({ html, user }: { html: string; user: HeaderUser }) {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const router = useRouter();
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
-    const header = root.querySelector("header.header");
+    const header = root.matches("header.header") ? root : root.querySelector("header.header");
     const nav = root.querySelector<HTMLElement>(".header-nav");
     const dropdown = root.querySelector<HTMLElement>(".dropdown-nav-container");
     const leftNav = root.querySelector(".left-nav");
@@ -47,6 +54,7 @@ export function WishketHeader({ html, user }: { html: string; user: HeaderUser }
       const href = link.getAttribute("href");
       if (href && href.startsWith("/") && !link.target) {
         event.preventDefault();
+        link.blur(); // 포커스로 열린 사용자 메뉴를 닫습니다.
         router.push(href);
       }
     };
@@ -65,5 +73,5 @@ export function WishketHeader({ html, user }: { html: string; user: HeaderUser }
     };
   }, [html, router, user]);
 
-  return <div ref={rootRef} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <header className="header" ref={rootRef} dangerouslySetInnerHTML={{ __html: unwrapChrome(html, "header") }} />;
 }

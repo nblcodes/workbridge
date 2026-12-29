@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -6,19 +7,25 @@ import {
   closeProjectAction,
   deleteProjectAction,
 } from "@/app/actions";
-import { ProjectCard } from "@/components/projects/project-card";
+import { SimilarProjects } from "@/components/ai/similar-projects";
 import { PROJECT_STATUS_LABEL, publicRecruitStatus } from "@/lib/constants";
-import { getProject, recommendedProjects } from "@/lib/data";
+import { getProject } from "@/lib/data";
 import { formatDate, formatWon } from "@/lib/format";
 import { avatarTone, categoryArt } from "@/lib/media";
 import { getSessionUser } from "@/lib/session";
 
-export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ProjectDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
+}) {
   const { id } = await params;
+  const { error } = await searchParams;
   const user = await getSessionUser();
   const project = await getProject(id, user?.id);
   if (!project) notFound();
-  const recommended = await recommendedProjects(id, user?.id);
   const isOwner = user?.id === project.client_id;
   const recruit = publicRecruitStatus(project.status);
   const canEdit = ["scheduled", "recruiting", "closed"].includes(project.status);
@@ -33,6 +40,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <img className="detail-cover" src={categoryArt(project.category)} alt="" />
           <span className={`badge ${recruit}`}>{PROJECT_STATUS_LABEL[isOwner ? project.status : recruit]}</span>
           <h1 className="page-title">{project.title}</h1>
+          {error ? <p className="error">{error}</p> : null}
           <p className="meta-line">
             예산 {formatWon(project.budget)} · 기간 {project.duration_days}일 · 지원자 {project.applicant_count}명
           </p>
@@ -120,11 +128,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       </div>
       <div className="container" style={{ marginTop: 28 }}>
         <h2>추천 프로젝트</h2>
-        <div className="project-list">
-          {recommended.map((item) => (
-            <ProjectCard key={item.id} project={item} />
-          ))}
-        </div>
+        <Suspense fallback={<p className="muted">비슷한 프로젝트를 찾는 중...</p>}>
+          <SimilarProjects project={project} viewerId={user?.id} />
+        </Suspense>
       </div>
     </main>
   );

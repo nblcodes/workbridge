@@ -14,6 +14,7 @@ export default async function ContractsPage() {
       <div className="container">
         <h1 className="page-title">계약</h1>
         <div className="project-list">
+          {contracts.length === 0 ? <p className="muted">진행 중인 계약이 없습니다.</p> : null}
           {contracts.map((item) => (
             <article className="panel" key={item.id}>
               <h2>

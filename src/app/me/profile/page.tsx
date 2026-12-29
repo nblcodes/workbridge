@@ -1,15 +1,16 @@
 import { updateProfileAction } from "@/app/actions";
-import { BUSINESS_FIELDS, FREELANCER_CATEGORIES, SKILL_OPTIONS } from "@/lib/constants";
-import { averageRating, reviewsFor } from "@/lib/data";
+import { SkillPicker } from "@/components/forms/skill-picker";
+import { BUSINESS_FIELDS, FREELANCER_CATEGORIES } from "@/lib/constants";
+import { ratingFromReviews, reviewsFor } from "@/lib/data";
 import { getSessionUser } from "@/lib/session";
 import { redirect } from "next/navigation";
 
-export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const user = await getSessionUser();
   if (!user) redirect("/login?next=/me/profile");
   const params = await searchParams;
   const reviews = await reviewsFor(user.id);
-  const rating = await averageRating(user.id);
+  const rating = ratingFromReviews(reviews);
   const profile = user.profile;
 
   return (
@@ -17,6 +18,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       <div className="container two-col">
         <form className="form-grid panel" action={updateProfileAction}>
           <h1 className="page-title">내 프로필</h1>
+          {params.error ? <p className="error">{params.error}</p> : null}
           {params.next ? <p className="notice">필수 프로필을 입력하면 이전 작업으로 돌아갑니다.</p> : null}
           <input type="hidden" name="next" value={params.next ?? "/me/profile"} />
           <label>
@@ -31,6 +33,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             프로필 이미지 URL
             <input name="avatar_url" defaultValue={profile.avatar_url ?? ""} />
           </label>
+          {profile.avatar_url ? <img className="profile-avatar" src={profile.avatar_url} alt="" /> : null}
           <label>
             프로필 이미지 업로드
             <input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" />
@@ -86,8 +89,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
                 </select>
               </label>
               <label>
-                기술 스택 (쉼표 구분, 커스텀 가능)
-                <input name="skills" defaultValue={profile.skills.join(", ")} placeholder={SKILL_OPTIONS.join(", ")} />
+                기술 스택
+                <SkillPicker defaultValue={profile.skills} />
               </label>
               <label>
                 경력(년)
@@ -101,6 +104,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
                 포트폴리오 URL
                 <input name="portfolio_url" defaultValue={profile.portfolio_url ?? ""} />
               </label>
+              <label>
+                포트폴리오 파일
+                <input name="portfolio" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" />
+              </label>
             </>
           )}
           <button className="btn-sm" type="submit">
@@ -113,6 +120,13 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <article key={review.id}>
               <b>{"★".repeat(review.rating)}</b>
               <p>{review.content}</p>
+              <div>
+                {review.tags.map((tag) => (
+                  <span className="chip" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </article>
           ))}
         </aside>

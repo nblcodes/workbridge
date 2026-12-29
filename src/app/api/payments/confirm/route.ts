@@ -5,8 +5,8 @@ import { getSessionUser } from "@/lib/session";
 export async function POST(request: Request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
-  const body = (await request.json()) as { paymentKey?: string; orderId?: string; amount?: number };
-  if (!body.paymentKey || !body.orderId || !body.amount) {
+  const body = (await request.json().catch(() => null)) as { paymentKey?: string; orderId?: string; amount?: number } | null;
+  if (!body?.paymentKey || !body.orderId || !body.amount) {
     return NextResponse.json({ error: "결제 정보가 부족합니다." }, { status: 400 });
   }
 

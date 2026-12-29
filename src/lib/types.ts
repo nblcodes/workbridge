@@ -26,10 +26,12 @@ export type NotificationType =
   | "application_auto_rejected"
   | "application_rejected"
   | "recruitment_closed"
+  | "amount_proposed"
   | "amount_agreed"
   | "amount_rejected"
   | "contract_signed"
   | "payment_completed"
+  | "payment_refunded"
   | "delivery_requested"
   | "completion_approved"
   | "review_requested";
@@ -110,7 +112,26 @@ export type Contract = {
   status: ContractStatus;
   client_signed_at: string | null;
   freelancer_signed_at: string | null;
+  counter_amount: number | null;
+  negotiation_turn: "freelancer" | "client";
+  delivery_note: string | null;
+  delivery_url: string | null;
   created_at: string;
+};
+
+export type ContractDocument = {
+  contract_id: string;
+  sha256: string;
+  byte_size: number;
+  generated_at: string;
+  chain_id: number | null;
+  chain_name: string | null;
+  anchor_address: string | null;
+  tx_hash: string | null;
+  block_number: number | null;
+  anchored_at: string | null;
+  anchor_status: "pending" | "anchored" | "failed" | "skipped";
+  anchor_error: string | null;
 };
 
 export type Payment = {
@@ -125,6 +146,8 @@ export type Payment = {
   payment_key: string | null;
   paid_at: string | null;
   paid_out_at: string | null;
+  refunded_at?: string | null;
+  refund_reason?: string | null;
   created_at: string;
 };
 
@@ -145,6 +168,22 @@ export type AiEstimateItem = {
   description: string;
   amount: number;
   rationale: string;
+  hours?: number;
+  hourly_rate?: number;
+};
+
+export type AiEstimateReference = { id: string; title: string; budget: number; duration_days: number };
+
+export type AiEstimateDetails = {
+  /** sample은 OPENAI_API_KEY가 없을 때의 고정 예시입니다. */
+  source: "openai" | "sample";
+  model: string | null;
+  summary: string;
+  category: string | null;
+  skills: string[];
+  duration_days: number | null;
+  references: AiEstimateReference[];
+  tools: string[];
 };
 
 export type AiEstimate = {
@@ -154,6 +193,7 @@ export type AiEstimate = {
   prompt: string;
   items: AiEstimateItem[];
   total_amount: number;
+  details?: AiEstimateDetails | null;
   created_at: string;
 };
 
@@ -173,6 +213,7 @@ export type ProjectListItem = Project & {
 
 export type ProjectQuery = {
   q?: string;
+  searchType?: "all" | "title" | "skill" | "description";
   category?: string;
   skill?: string;
   budgetMin?: number;
@@ -181,4 +222,10 @@ export type ProjectQuery = {
   recruit?: RecruitStatus | "all";
   sort?: "latest" | "deadline" | "budget";
   page?: number;
+};
+
+export type PartnerQuery = {
+  q?: string;
+  category?: string;
+  skill?: string;
 };

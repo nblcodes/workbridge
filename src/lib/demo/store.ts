@@ -4,11 +4,13 @@ import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { PAGE_SIZE, PLATFORM_FEE_RATE, publicRecruitStatus } from "@/lib/constants";
+import { toDateInput } from "@/lib/format";
 import type {
   AiEstimate,
   Application,
   Bookmark,
   Contract,
+  ContractDocument,
   Notification,
   NotificationType,
   Payment,
@@ -38,6 +40,7 @@ type DemoDb = {
   payments: Payment[];
   reviews: Review[];
   estimates: AiEstimate[];
+  documents: ContractDocument[];
 };
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -259,6 +262,10 @@ function seedDb(): DemoDb {
       status: "signed",
       client_signed_at: daysFromNow(-12),
       freelancer_signed_at: daysFromNow(-12),
+      counter_amount: null,
+      negotiation_turn: "freelancer",
+      delivery_note: null,
+      delivery_url: null,
       created_at: daysFromNow(-13),
     },
   ];
@@ -306,6 +313,17 @@ function seedDb(): DemoDb {
     payments,
     reviews: [],
     estimates: [],
+    documents: [],
+  };
+}
+
+function normalizeContract(contract: Contract): Contract {
+  return {
+    ...contract,
+    counter_amount: contract.counter_amount ?? null,
+    negotiation_turn: contract.negotiation_turn ?? "freelancer",
+    delivery_note: contract.delivery_note ?? null,
+    delivery_url: contract.delivery_url ?? null,
   };
 }
 
@@ -315,7 +333,10 @@ function loadDb(): DemoDb {
     saveDb(seeded);
     return seeded;
   }
-  return JSON.parse(readFileSync(DATA_FILE, "utf8")) as DemoDb;
+  const db = JSON.parse(readFileSync(DATA_FILE, "utf8")) as DemoDb;
+  db.contracts = db.contracts.map(normalizeContract);
+  db.documents ??= [];
+  return db;
 }
 
 function saveDb(db: DemoDb) {
@@ -448,17 +469,22 @@ export function demoListProjects(query: ProjectQuery, viewerId?: string | null) 
     let rows = db.projects.filter((project) => !project.deleted_at);
     if (query.q) {
       const q = query.q.toLowerCase();
-      rows = rows.filter(
-        (project) =>
-          project.title.toLowerCase().includes(q) || project.description.toLowerCase().includes(q),
-      );
+      rows = rows.filter((project) => {
+        const title = project.title.toLowerCase().includes(q);
+        const description = project.description.toLowerCase().includes(q);
+        const skill = project.skills.some((item) => item.toLowerCase().includes(q));
+        if (query.searchType === "title") return title;
+        if (query.searchType === "description") return description;
+        if (query.searchType === "skill") return skill;
+        return title || description || skill;
+      });
     }
     if (query.category) rows = rows.filter((project) => project.category === query.category);
     if (query.skill) rows = rows.filter((project) => project.skills.includes(query.skill!));
     if (query.budgetMin) rows = rows.filter((project) => project.budget >= query.budgetMin!);
     if (query.budgetMax) rows = rows.filter((project) => project.budget <= query.budgetMax!);
     if (query.deadline) {
-      rows = rows.filter((project) => project.recruit_end_at.slice(0, 10) <= query.deadline!);
+      rows = rows.filter((project) => toDateInput(project.recruit_end_at) <= query.deadline!);
     }
     if (query.recruit && query.recruit !== "all") {
       rows = rows.filter((project) => publicRecruitStatus(project.status) === query.recruit);
@@ -483,7 +509,7 @@ function toListItem(db: DemoDb, project: Project, viewerId?: string | null): Pro
     ...project,
     client_name: client?.name ?? null,
     client_company: client?.company_name ?? null,
-    applicant_count: db.applications.filter((item) => item.project_id === project.id).length,
+    applicant_count: new Set(db.applications.filter((item) => item.project_id === project.id).map((item) => item.freelancer_id)).size,
     bookmark_count: db.bookmarks.filter((item) => item.project_id === project.id).length,
     bookmarked: Boolean(viewerId && db.bookmarks.some((item) => item.user_id === viewerId && item.project_id === project.id)),
   };
@@ -495,6 +521,22 @@ export function demoGetProject(id: string, viewerId?: string | null) {
     if (!project) return null;
     return toListItem(db, project, viewerId);
   });
+}
+
+export function demoListRecent(options: { limit: number; recruitingOnly: boolean }, viewerId?: string | null) {
+  return readDb((db) =>
+    db.projects
+      .filter((item) => !item.deleted_at && (!options.recruitingOnly || item.status === "recruiting"))
+      .sort((a, b) => b.created_at.localeCompare(a.created_at))
+      .slice(0, options.limit)
+      .map((item) => toListItem(db, item, viewerId)),
+  );
+}
+
+export function demoGetProjectsByIds(ids: string[], viewerId?: string | null) {
+  return readDb((db) =>
+    db.projects.filter((item) => !item.deleted_at && ids.includes(item.id)).map((item) => toListItem(db, item, viewerId)),
+  );
 }
 
 export function demoRecommended(projectId: string, viewerId?: string | null) {
@@ -584,6 +626,16 @@ export function demoCancelProject(userId: string, projectId: string) {
     }
     const signed = db.contracts.some((item) => item.project_id === projectId && item.status === "signed");
     if (signed) throw new Error("계약 체결 이후에는 취소할 수 없습니다.");
+    const open = db.contracts.find((item) => item.project_id === projectId && ["negotiating", "signing"].includes(item.status));
+    if (open) {
+      open.status = "cancelled";
+      const accepted = db.applications.find((item) => item.id === open.application_id);
+      if (accepted) {
+        accepted.status = "rejected";
+        accepted.reject_reason = "closed";
+      }
+      addNotification(db, open.freelancer_id, "recruitment_closed", "프로젝트가 취소되었습니다", `${project.title} 프로젝트가 의뢰인 요청으로 취소되었습니다.`, "/me/applications");
+    }
     project.status = "cancelled";
     rejectPending(db, projectId, "closed");
   });
@@ -595,7 +647,14 @@ export function demoApply(userId: string, projectId: string, cover: string, amou
     if (profile?.role !== "freelancer") throw new Error("프리랜서만 지원할 수 있습니다.");
     const project = db.projects.find((item) => item.id === projectId && !item.deleted_at);
     if (!project || project.status !== "recruiting") throw new Error("모집 중인 프로젝트에만 지원할 수 있습니다.");
-    if (db.applications.some((item) => item.project_id === projectId && item.freelancer_id === userId)) {
+    if (
+      db.applications.some(
+        (item) =>
+          item.project_id === projectId &&
+          item.freelancer_id === userId &&
+          (item.status === "pending" || item.status === "accepted"),
+      )
+    ) {
       throw new Error("이미 지원한 프로젝트입니다.");
     }
     const application: Application = {
@@ -660,6 +719,14 @@ export function demoAcceptApplication(userId: string, applicationId: string, agr
     const project = db.projects.find((item) => item.id === application.project_id);
     if (!project || project.client_id !== userId) throw new Error("수락 권한이 없습니다.");
     if (application.status !== "pending") throw new Error("검토 중인 지원서만 수락할 수 있습니다.");
+    if (
+      db.contracts.some(
+        (item) =>
+          item.project_id === project.id && ["negotiating", "signing", "signed"].includes(item.status),
+      )
+    ) {
+      throw new Error("이미 진행 중인 계약이 있습니다.");
+    }
     application.status = "accepted";
     application.agreed_amount = agreedAmount;
     project.status = "contract_pending";
@@ -683,6 +750,10 @@ export function demoAcceptApplication(userId: string, applicationId: string, agr
       status: "negotiating",
       client_signed_at: null,
       freelancer_signed_at: null,
+      counter_amount: null,
+      negotiation_turn: "freelancer",
+      delivery_note: null,
+      delivery_url: null,
       created_at: nowIso(),
     };
     db.contracts.unshift(contract);
@@ -696,6 +767,7 @@ export function demoRejectApplication(userId: string, applicationId: string) {
     if (!application) throw new Error("지원서를 찾을 수 없습니다.");
     const project = db.projects.find((item) => item.id === application.project_id);
     if (!project || project.client_id !== userId) throw new Error("거절 권한이 없습니다.");
+    if (application.status !== "pending") throw new Error("검토 중인 지원서만 거절할 수 있습니다.");
     application.status = "rejected";
     application.reject_reason = "manual";
     addNotification(
@@ -712,20 +784,77 @@ export function demoRejectApplication(userId: string, applicationId: string) {
 export function demoRespondAmount(userId: string, contractId: string, accept: boolean) {
   return withDb((db) => {
     const contract = db.contracts.find((item) => item.id === contractId);
-    if (!contract || contract.freelancer_id !== userId) throw new Error("합의 권한이 없습니다.");
+    if (!contract || contract.status !== "negotiating") throw new Error("금액 합의 중인 계약만 응답할 수 있습니다.");
     const project = db.projects.find((item) => item.id === contract.project_id);
     const application = db.applications.find((item) => item.id === contract.application_id);
     if (!project || !application) throw new Error("계약 정보를 찾을 수 없습니다.");
+    const isFreelancer = contract.freelancer_id === userId;
+    const isClient = contract.client_id === userId;
+    if (!isFreelancer && !isClient) throw new Error("합의 권한이 없습니다.");
+    if (isFreelancer && contract.negotiation_turn !== "freelancer") throw new Error("지금은 의뢰인 응답을 기다리는 중입니다.");
+    if (isClient && contract.negotiation_turn !== "client") throw new Error("지금은 프리랜서 응답을 기다리는 중입니다.");
     if (accept) {
+      if (isClient && contract.counter_amount) contract.amount = contract.counter_amount;
+      contract.counter_amount = null;
       contract.status = "signing";
-      addNotification(db, contract.client_id, "amount_agreed", "합의 금액에 동의했습니다", `${project.title} 금액 합의가 완료되었습니다.`, `/contracts/${contract.id}`);
+      application.agreed_amount = contract.amount;
+      const otherId = isFreelancer ? contract.client_id : contract.freelancer_id;
+      addNotification(db, otherId, "amount_agreed", "합의 금액에 동의했습니다", `${project.title} 금액 합의가 완료되었습니다.`, `/contracts/${contract.id}`);
     } else {
       contract.status = "cancelled";
       application.status = "rejected";
       application.reject_reason = "negotiation_failed";
       project.status = "recruiting";
-      addNotification(db, contract.client_id, "amount_rejected", "합의 금액이 거부되었습니다", `${project.title}이 다시 모집 상태로 돌아갔습니다.`, `/projects/${project.id}`);
+      const otherId = isFreelancer ? contract.client_id : contract.freelancer_id;
+      addNotification(db, otherId, "amount_rejected", "합의 금액이 거부되었습니다", `${project.title}이 다시 모집 상태로 돌아갔습니다.`, `/projects/${project.id}`);
     }
+    return contract;
+  });
+}
+
+export function demoCounterAmount(userId: string, contractId: string, amount: number) {
+  return withDb((db) => {
+    const contract = db.contracts.find((item) => item.id === contractId);
+    if (!contract || contract.freelancer_id !== userId) throw new Error("카운터 제안 권한이 없습니다.");
+    if (contract.status !== "negotiating" || contract.negotiation_turn !== "freelancer") {
+      throw new Error("지금은 카운터 제안을 할 수 없습니다.");
+    }
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error("제안 금액을 입력해 주세요.");
+    const project = db.projects.find((item) => item.id === contract.project_id);
+    contract.counter_amount = Math.round(amount);
+    contract.negotiation_turn = "client";
+    addNotification(
+      db,
+      contract.client_id,
+      "amount_proposed",
+      "프리랜서가 금액을 다시 제안했습니다",
+      `${project?.title ?? "프로젝트"} 카운터 오퍼 ${contract.counter_amount.toLocaleString("ko-KR")}원`,
+      `/contracts/${contract.id}`,
+    );
+    return contract;
+  });
+}
+
+export function demoProposeAmount(userId: string, contractId: string, amount: number) {
+  return withDb((db) => {
+    const contract = db.contracts.find((item) => item.id === contractId);
+    if (!contract || contract.client_id !== userId) throw new Error("금액 제안 권한이 없습니다.");
+    if (contract.status !== "negotiating" || contract.negotiation_turn !== "client") {
+      throw new Error("지금은 새 금액을 제시할 수 없습니다.");
+    }
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error("제안 금액을 입력해 주세요.");
+    const project = db.projects.find((item) => item.id === contract.project_id);
+    contract.amount = Math.round(amount);
+    contract.counter_amount = null;
+    contract.negotiation_turn = "freelancer";
+    addNotification(
+      db,
+      contract.freelancer_id,
+      "amount_proposed",
+      "의뢰인이 합의 금액을 다시 제안했습니다",
+      `${project?.title ?? "프로젝트"} 제안 금액 ${contract.amount.toLocaleString("ko-KR")}원`,
+      `/contracts/${contract.id}`,
+    );
     return contract;
   });
 }
@@ -737,7 +866,8 @@ export function demoSignContract(userId: string, contractId: string) {
     if (contract.client_id !== userId && contract.freelancer_id !== userId) {
       throw new Error("서명 권한이 없습니다.");
     }
-    if (contract.status !== "signing" && contract.status !== "signed") {
+    if (contract.status === "signed") return contract;
+    if (contract.status !== "signing") {
       throw new Error("금액 합의 후에 서명할 수 있습니다.");
     }
     if (contract.client_id === userId) contract.client_signed_at = nowIso();
@@ -774,7 +904,7 @@ export function demoGetContract(userId: string, contractId: string) {
     if (!contract) return null;
     if (contract.client_id !== userId && contract.freelancer_id !== userId) return null;
     return {
-      ...contract,
+      ...normalizeContract(contract),
       project: db.projects.find((item) => item.id === contract.project_id) ?? null,
       client: profileOf(db, contract.client_id),
       freelancer: profileOf(db, contract.freelancer_id),
@@ -844,14 +974,77 @@ export function demoListPayments(userId: string) {
   );
 }
 
-export function demoRequestDelivery(userId: string, contractId: string) {
+export function demoRequestDelivery(userId: string, contractId: string, note: string, url: string) {
   return withDb((db) => {
     const contract = db.contracts.find((item) => item.id === contractId);
     if (!contract || contract.freelancer_id !== userId) throw new Error("납품 권한이 없습니다.");
     const project = db.projects.find((item) => item.id === contract.project_id);
     if (!project || project.status !== "in_progress") throw new Error("작업 중인 계약만 납품할 수 있습니다.");
+    if (!note.trim()) throw new Error("납품 내용을 입력해 주세요.");
+    contract.delivery_note = note.trim();
+    contract.delivery_url = url.trim() || null;
     project.status = "delivered";
     addNotification(db, contract.client_id, "delivery_requested", "납품이 요청되었습니다", `${project.title} 결과물을 확인해 주세요.`, `/contracts/${contract.id}`);
+  });
+}
+
+export function demoRefundPayment(userId: string, contractId: string, reason: string) {
+  return withDb((db) => {
+    const contract = db.contracts.find((item) => item.id === contractId);
+    if (!contract || contract.client_id !== userId) throw new Error("환불 권한이 없습니다.");
+    const project = db.projects.find((item) => item.id === contract.project_id);
+    const payment = db.payments.find((item) => item.contract_id === contractId);
+    if (!project || !payment) throw new Error("결제 정보를 찾을 수 없습니다.");
+    if (payment.status === "refunded") return payment;
+    if (payment.status !== "paid") throw new Error("에스크로 보관 중인 결제만 환불할 수 있습니다.");
+    if (!["in_progress", "delivered"].includes(project.status)) {
+      throw new Error("작업 중이거나 납품된 계약만 환불할 수 있습니다.");
+    }
+    payment.status = "refunded";
+    payment.refunded_at = nowIso();
+    payment.refund_reason = reason.trim() || null;
+    project.status = "cancelled";
+    contract.status = "cancelled";
+    addNotification(
+      db,
+      contract.freelancer_id,
+      "payment_refunded",
+      "결제가 환불되었습니다",
+      reason.trim() || `${project.title} 에스크로 결제가 환불되었습니다.`,
+      `/contracts/${contract.id}`,
+    );
+    return payment;
+  });
+}
+
+export function demoFindPaymentByOrderId(orderId: string) {
+  return readDb((db) => db.payments.find((item) => item.order_id === orderId) ?? null);
+}
+
+export function demoApplyWebhookPayment(orderId: string, paymentKey: string, status: string) {
+  return withDb((db) => {
+    const payment = db.payments.find((item) => item.order_id === orderId);
+    if (!payment) return null;
+    if (status === "DONE" && payment.status === "ready") {
+      payment.status = "paid";
+      payment.payment_key = paymentKey;
+      payment.paid_at = nowIso();
+      const contract = db.contracts.find((item) => item.id === payment.contract_id);
+      const project = contract ? db.projects.find((item) => item.id === contract.project_id) : null;
+      if (project) project.status = "in_progress";
+      if (contract) {
+        addNotification(db, contract.freelancer_id, "payment_completed", "에스크로 결제가 완료되었습니다", "작업을 시작해 주세요.", `/contracts/${contract.id}`);
+      }
+    }
+    if (status === "CANCELED" && payment.status === "paid") {
+      payment.status = "refunded";
+      payment.refunded_at = nowIso();
+      const contract = db.contracts.find((item) => item.id === payment.contract_id);
+      const project = contract ? db.projects.find((item) => item.id === contract.project_id) : null;
+      if (project) project.status = "cancelled";
+      if (contract) contract.status = "cancelled";
+    }
+    return payment;
   });
 }
 
@@ -963,6 +1156,10 @@ export function demoMarkAllRead(userId: string) {
   });
 }
 
+export function demoCountEstimatesSince(userId: string, since: string) {
+  return readDb((db) => db.estimates.filter((item) => item.user_id === userId && item.created_at >= since).length);
+}
+
 export function demoSaveEstimate(estimate: AiEstimate) {
   return withDb((db) => {
     db.estimates.unshift(estimate);
@@ -974,8 +1171,33 @@ export function demoGetEstimate(id: string) {
   return readDb((db) => db.estimates.find((item) => item.id === id) ?? null);
 }
 
-export function demoListFreelancers() {
-  return readDb((db) => db.profiles.filter((item) => item.role === "freelancer"));
+export function demoGetContractDocument(contractId: string) {
+  return readDb((db) => db.documents.find((item) => item.contract_id === contractId) ?? null);
+}
+
+export function demoSaveContractDocument(document: ContractDocument) {
+  return withDb((db) => {
+    const index = db.documents.findIndex((item) => item.contract_id === document.contract_id);
+    if (index >= 0) db.documents[index] = document;
+    else db.documents.push(document);
+    return document;
+  });
+}
+
+export function demoListFreelancers(query: { q?: string; category?: string; skill?: string } = {}) {
+  return readDb((db) =>
+    db.profiles.filter((item) => {
+      if (item.role !== "freelancer") return false;
+      if (query.category && item.category !== query.category) return false;
+      if (query.skill && !item.skills.includes(query.skill)) return false;
+      if (query.q) {
+        const q = query.q.toLowerCase();
+        const hay = `${item.name ?? ""} ${item.bio ?? ""} ${item.category ?? ""} ${item.skills.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }),
+  );
 }
 
 export function demoGetPublicProfile(id: string) {

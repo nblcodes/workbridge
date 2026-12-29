@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AutoSubmitSelect } from "@/components/forms/auto-submit-select";
 import { ConsultSticky } from "@/components/layout/consult-sticky";
 import { ProjectCard } from "@/components/projects/project-card";
 import { CATEGORIES, SKILL_OPTIONS } from "@/lib/constants";
@@ -13,11 +14,13 @@ export default async function ProjectsPage({
 }) {
   const params = await searchParams;
   const user = await getSessionUser();
+  const isFreelancer = user?.profile.role === "freelancer";
   const page = Number(params.page ?? 1);
   const recruit = (params.recruit as RecruitStatus | "all" | undefined) ?? "all";
   const result = await listProjects(
     {
       q: params.q,
+      searchType: (params.search_type as "all" | "title" | "skill" | "description" | undefined) ?? "all",
       category: params.category,
       skill: params.skill,
       budgetMin: params.budgetMin ? Number(params.budgetMin) : undefined,
@@ -45,14 +48,15 @@ export default async function ProjectsPage({
         <ConsultSticky />
         <div className="container project-list-view">
           <form id="searchProjectListForm">
+            <input type="hidden" name="category" value={params.category ?? ""} />
             <div className="search-header">
               <div className="page-title subtitle-1-medium">프로젝트 찾기</div>
               <div className="text-search-box" id="inner_text_search_box">
-                <select className="wishket-select theme-wishket text-search-type" name="search_type" defaultValue="a">
-                  <option value="a">전체</option>
-                  <option value="t">제목</option>
-                  <option value="s">관련 기술</option>
-                  <option value="d">프로젝트 내용</option>
+                <select className="wishket-select theme-wishket text-search-type" name="search_type" defaultValue={params.search_type ?? "all"}>
+                  <option value="all">전체</option>
+                  <option value="title">제목</option>
+                  <option value="skill">관련 기술</option>
+                  <option value="description">프로젝트 내용</option>
                 </select>
                 <div className="default-input-type icon-right">
                   <input
@@ -85,11 +89,11 @@ export default async function ProjectsPage({
                   alt=""
                 />
                 <p className="history-project-noti-guide-text subtitle-2-medium text900">
-                  이 프로젝트를 담당한 매니저에게 견적부터 매칭까지 모두 상담받아보세요.
+                  {isFreelancer ? "내 기술과 경력에 맞는 프로젝트를 AI가 골라 드립니다." : "이 프로젝트를 담당한 매니저에게 견적부터 매칭까지 모두 상담받아보세요."}
                 </p>
-                <Link href="/ai-estimate">
+                <Link href={isFreelancer ? "/me/recommendations" : "/ai-estimate"}>
                   <button className="add-history-project-similar body-2-medium text-white" type="button">
-                    무료로 상담받기
+                    {isFreelancer ? "AI 맞춤 추천 받기" : "무료로 상담받기"}
                     <img
                       className="action-icon"
                       src="/wishket/static/img/project/search/history-project-noti-arrow.png"
@@ -154,6 +158,7 @@ export default async function ProjectsPage({
                 </select>
                 <input name="budgetMin" type="number" placeholder="최소 예산" defaultValue={params.budgetMin} />
                 <input name="budgetMax" type="number" placeholder="최대 예산" defaultValue={params.budgetMax} />
+                <input name="deadline" type="date" defaultValue={params.deadline} />
                 <button className="btn btn-blg" type="submit">
                   필터 적용
                 </button>
@@ -181,16 +186,17 @@ export default async function ProjectsPage({
                   />
                   모집 마감 제외
                 </Link>
-                <select name="sort" defaultValue={params.sort ?? "latest"} className="wishket-select theme-wishket">
+                <AutoSubmitSelect name="sort" defaultValue={params.sort ?? "latest"}>
                   <option value="latest">최신 등록 순</option>
                   <option value="deadline">마감 임박 순</option>
                   <option value="budget">금액 높은 순</option>
-                </select>
+                </AutoSubmitSelect>
               </div>
             </div>
           </form>
           <div className="result-section" id="projectListView">
             <div className="search-result">
+              {result.items.length === 0 ? <p className="muted">조건에 맞는 프로젝트가 없습니다.</p> : null}
               {result.items.map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}

@@ -1,18 +1,20 @@
 import "server-only";
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export function readWishketMarkup(
-  name:
-    | "header"
-    | "gaia"
-    | "footer"
-    | "trust-safety"
-    | "how-client"
-    | "how-partner"
-    | "partner-grade"
-    | "pricing",
-) {
-  return readFileSync(join(process.cwd(), "src/components/landing/wishket-markup", `${name}.html`), "utf8");
+function markupPath(name: string) {
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) {
+    throw new Error(`Invalid wishket markup name: ${name}`);
+  }
+  return join(process.cwd(), "src/components/landing/wishket-markup", `${name}.html`);
+}
+
+export function readWishketMarkup(name: string) {
+  return readFileSync(markupPath(name), "utf8");
+}
+
+export function readOptionalWishketMarkup(name: string) {
+  const file = markupPath(name);
+  return existsSync(file) ? readFileSync(file, "utf8") : "";
 }
